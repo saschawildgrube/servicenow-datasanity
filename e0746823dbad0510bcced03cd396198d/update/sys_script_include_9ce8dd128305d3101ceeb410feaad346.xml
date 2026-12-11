@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_snc_datasanity.GetScanSuiteRecord</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Returns the "DataSanity" Instance Scan Suite record.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>GetScanSuiteRecord</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[function GetScanSuiteRecord()
+{
+	var GetAppRecord = x_snc_devtools.GetAppRecord;
+	var IsValidRecord = x_snc_devtools.IsValidRecord;
+	
+
+	var grApp = x_snc_devtools.GetAppRecord('x_snc_datasanity');
+	if (IsValidRecord(grApp) == false)
+	{
+		return false;
+	}
+	var grSuite = new GlideRecord('scan_check_suite');
+	grSuite.addQuery('sys_scope','=',grApp.sys_id);
+	grSuite.query();
+	if (grSuite.getRowCount() != 1)
+	{
+		return false;
+	}
+	if (grSuite.next() == false)
+	{
+		return false;
+	}
+	return grSuite;
+}]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:44:46</sys_created_on>
+        <sys_id>9ce8dd128305d3101ceeb410feaad346</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>GetScanSuiteRecord</sys_name>
+        <sys_package display_value="DataSanity" source="x_snc_datasanity">e0746823dbad0510bcced03cd396198d</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DataSanity">e0746823dbad0510bcced03cd396198d</sys_scope>
+        <sys_update_name>sys_script_include_9ce8dd128305d3101ceeb410feaad346</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:59:56</sys_updated_on>
+        <x_snc_devtools_sys_ui_script/>
+    </sys_script_include>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>9ce8dd128305d3101ceeb410feaad346</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:44:44</sys_created_on>
+        <sys_id>60c95d968305d3101ceeb410feaad3b9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:44:44</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>
