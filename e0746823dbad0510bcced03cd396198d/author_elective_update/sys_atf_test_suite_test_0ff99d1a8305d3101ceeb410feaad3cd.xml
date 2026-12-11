@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test">
+    <sys_atf_test_suite_test action="DELETE">
+        <abort_on_failure>false</abort_on_failure>
+        <order>0</order>
+        <sys_class_name>sys_atf_test_suite_test</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:45:42</sys_created_on>
+        <sys_id>0ff99d1a8305d3101ceeb410feaad3cd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>b6f99d1a8305d3101ceeb410feaad385</sys_name>
+        <sys_package display_value="DataSanity WORK IN PROGRESS" source="x_snc_datasanity">e0746823dbad0510bcced03cd396198d</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DataSanity WORK IN PROGRESS">e0746823dbad0510bcced03cd396198d</sys_scope>
+        <sys_update_name>sys_atf_test_suite_test_0ff99d1a8305d3101ceeb410feaad3cd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:45:42</sys_updated_on>
+        <test display_value="DataSanity - New Test">b6f99d1a8305d3101ceeb410feaad385</test>
+        <test_suite display_value="DataSanity">37d77c3b1b86ca90063ddc61ab4bcb3f</test_suite>
+    </sys_atf_test_suite_test>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="DataSanity WORK IN PROGRESS">e0746823dbad0510bcced03cd396198d</application>
+        <file_path/>
+        <instance_id>0e482098fb4443541feef633beefdc84</instance_id>
+        <instance_name>wildaustralia</instance_name>
+        <name>sys_atf_test_suite_test_0ff99d1a8305d3101ceeb410feaad3cd</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test"><sys_atf_test_suite_test action="INSERT_OR_UPDATE"><abort_on_failure>false</abort_on_failure><order>0</order><sys_class_name>sys_atf_test_suite_test</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-11 08:45:42</sys_created_on><sys_id>0ff99d1a8305d3101ceeb410feaad3cd</sys_id><sys_mod_count>0</sys_mod_count><sys_name>b6f99d1a8305d3101ceeb410feaad385</sys_name><sys_package display_value="DataSanity WORK IN PROGRESS" source="x_snc_datasanity">e0746823dbad0510bcced03cd396198d</sys_package><sys_policy/><sys_scope display_value="DataSanity WORK IN PROGRESS">e0746823dbad0510bcced03cd396198d</sys_scope><sys_update_name>sys_atf_test_suite_test_0ff99d1a8305d3101ceeb410feaad3cd</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-11 08:45:42</sys_updated_on><test display_value="DataSanity - New Test">b6f99d1a8305d3101ceeb410feaad385</test><test_suite display_value="DataSanity">37d77c3b1b86ca90063ddc61ab4bcb3f</test_suite></sys_atf_test_suite_test></record_update>]]></payload>
+        <payload_hash>-1081156257</payload_hash>
+        <record_name>b6f99d1a8305d3101ceeb410feaad385</record_name>
+        <reverted_from/>
+        <source>f0c3b189c39b0310ec129bcd2b0131e8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:45:42</sys_created_on>
+        <sys_id>0ff99d1a8305d3101ceeb410feaad3d3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2644795e10000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:45:42</sys_updated_on>
+        <type>Test Suite Test</type>
+        <update_guid>8bf99d1a0205d3108ae1f6f373d5c5d2</update_guid>
+        <update_guid_history>8bf99d1a0205d3108ae1f6f373d5c5d2:-1081156257</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:48:51</sys_created_on>
+        <sys_db_object display_value="" name="sys_atf_test_suite_test">sys_atf_test_suite_test</sys_db_object>
+        <sys_id>0150ebb79a7b4fb080d38ae361bdf840</sys_id>
+        <sys_metadata>0ff99d1a8305d3101ceeb410feaad3cd</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>b6f99d1a8305d3101ceeb410feaad385</sys_name>
+        <sys_package display_value="DataSanity WORK IN PROGRESS" source="x_snc_datasanity">e0746823dbad0510bcced03cd396198d</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="DataSanity WORK IN PROGRESS">e0746823dbad0510bcced03cd396198d</sys_scope>
+        <sys_scope_delete display_value="">8dbc755711cc4f508161d9ffb07df444</sys_scope_delete>
+        <sys_update_name>sys_atf_test_suite_test_0ff99d1a8305d3101ceeb410feaad3cd</sys_update_name>
+        <sys_update_version display_value="sys_atf_test_suite_test_0ff99d1a8305d3101ceeb410feaad3cd">0ff99d1a8305d3101ceeb410feaad3d3</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:48:51</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
