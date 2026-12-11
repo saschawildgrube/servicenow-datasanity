@@ -39,9 +39,9 @@
         <sys_id>9ce8dd128305d3101ceeb410feaad346</sys_id>
         <sys_mod_count>3</sys_mod_count>
         <sys_name>GetScanSuiteRecord</sys_name>
-        <sys_package display_value="DataSanity" source="x_snc_datasanity">e0746823dbad0510bcced03cd396198d</sys_package>
+        <sys_package display_value="DataSanity WORK IN PROGRESS" source="x_snc_datasanity">e0746823dbad0510bcced03cd396198d</sys_package>
         <sys_policy/>
-        <sys_scope display_value="DataSanity">e0746823dbad0510bcced03cd396198d</sys_scope>
+        <sys_scope display_value="DataSanity WORK IN PROGRESS">e0746823dbad0510bcced03cd396198d</sys_scope>
         <sys_update_name>sys_script_include_9ce8dd128305d3101ceeb410feaad346</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
         <sys_updated_on>2026-12-11 08:59:56</sys_updated_on>
