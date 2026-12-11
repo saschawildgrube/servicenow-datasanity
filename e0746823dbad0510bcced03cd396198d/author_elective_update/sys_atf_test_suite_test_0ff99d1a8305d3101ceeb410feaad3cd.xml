@@ -19,7 +19,7 @@
     </sys_atf_test_suite_test>
     <sys_update_version action="INSERT_OR_UPDATE">
         <action>DELETE</action>
-        <application display_value="DataSanity WORK IN PROGRESS">e0746823dbad0510bcced03cd396198d</application>
+        <application display_value="DataSanity">e0746823dbad0510bcced03cd396198d</application>
         <file_path/>
         <instance_id>0e482098fb4443541feef633beefdc84</instance_id>
         <instance_name>wildaustralia</instance_name>
@@ -52,10 +52,10 @@
         <sys_metadata>0ff99d1a8305d3101ceeb410feaad3cd</sys_metadata>
         <sys_mod_count>0</sys_mod_count>
         <sys_name>b6f99d1a8305d3101ceeb410feaad385</sys_name>
-        <sys_package display_value="DataSanity WORK IN PROGRESS" source="x_snc_datasanity">e0746823dbad0510bcced03cd396198d</sys_package>
+        <sys_package display_value="DataSanity" source="x_snc_datasanity">e0746823dbad0510bcced03cd396198d</sys_package>
         <sys_parent/>
         <sys_policy/>
-        <sys_scope display_value="DataSanity WORK IN PROGRESS">e0746823dbad0510bcced03cd396198d</sys_scope>
+        <sys_scope display_value="DataSanity">e0746823dbad0510bcced03cd396198d</sys_scope>
         <sys_scope_delete display_value="">8dbc755711cc4f508161d9ffb07df444</sys_scope_delete>
         <sys_update_name>sys_atf_test_suite_test_0ff99d1a8305d3101ceeb410feaad3cd</sys_update_name>
         <sys_update_version display_value="sys_atf_test_suite_test_0ff99d1a8305d3101ceeb410feaad3cd">0ff99d1a8305d3101ceeb410feaad3d3</sys_update_version>
