@@ -85,8 +85,9 @@
 	var gdtCutoff = new GlideDateTime();&#13;
 	gdtCutoff.addMonthsUTC(-6);&#13;
 	gdtCutoff.addDaysUTC(1);&#13;
+	var strRecent = gdtCutoff.getValue();&#13;
 	test.Log('Admin just inside the six-month window');&#13;
-	grAdmin.last_login_time = gdtCutoff.getValue();&#13;
+	grAdmin.last_login_time = strRecent;&#13;
 	grAdmin.active = true;&#13;
 	grAdmin.locked_out = false;&#13;
 	if (!x_snc_devtools.GlideRecordUpdate(grAdmin))&#13;
@@ -120,6 +121,15 @@
 	}&#13;
 	test.TestCase_InstanceScanCheck(strCheck,'sys_user',strAdminSysId,false);&#13;
 
+	test.Log('Never logged in, created one day inside the six-month window');&#13;
+	grAdmin.sys_created_on = strRecent;&#13;
+	if (!x_snc_devtools.GlideRecordUpdate(grAdmin))&#13;
+	{&#13;
+		test.SetResult(false);&#13;
+		return test.GetResult();&#13;
+	}&#13;
+	test.TestCase_InstanceScanCheck(strCheck,'sys_user',strAdminSysId,false);&#13;
+&#13;
 	test.Log('Admin created over six months ago who never logged in');&#13;
 	grAdmin.sys_created_on = strOldLogin;&#13;
 	if (!x_snc_devtools.GlideRecordUpdate(grAdmin))&#13;
@@ -129,6 +139,15 @@
 	}&#13;
 	test.TestCase_InstanceScanCheck(strCheck,'sys_user',strAdminSysId,true);&#13;
 
+	test.Log('Recent login takes precedence over an old creation date');&#13;
+	grAdmin.last_login_time = strRecent;&#13;
+	if (!x_snc_devtools.GlideRecordUpdate(grAdmin))&#13;
+	{&#13;
+		test.SetResult(false);&#13;
+		return test.GetResult();&#13;
+	}&#13;
+	test.TestCase_InstanceScanCheck(strCheck,'sys_user',strAdminSysId,false);&#13;
+&#13;
 	test.Log('Locked out admin');&#13;
 	grAdmin.last_login_time = strOldLogin;&#13;
 	grAdmin.active = true;&#13;
@@ -159,6 +178,7 @@
 	grAdmin.first_name = 'Technical';&#13;
 	grAdmin.last_name = 'Login Admin';&#13;
 	grAdmin.web_service_access_only = true;&#13;
+	var strOriginalIdentityType = grAdmin.getValue('identity_type');&#13;
 	grAdmin.identity_type = 'machine';&#13;
 	if (!x_snc_devtools.GlideRecordUpdate(grAdmin))&#13;
 	{&#13;
@@ -171,6 +191,26 @@
 	}&#13;
 	test.TestCase_InstanceScanCheck(strCheck,'sys_user',strAdminSysId,false);&#13;
 
+	test.Log('Valid technical admin created over six months ago with no login');&#13;
+	grAdmin.last_login_time = '';&#13;
+	grAdmin.sys_created_on = strOldLogin;&#13;
+	if (!x_snc_devtools.GlideRecordUpdate(grAdmin))&#13;
+	{&#13;
+		test.SetResult(false);&#13;
+		return test.GetResult();&#13;
+	}&#13;
+	test.TestCase_InstanceScanCheck(strCheck,'sys_user',strAdminSysId,false);&#13;
+&#13;
+	test.Log('Technical name alone does not exempt an old admin with no login');&#13;
+	grAdmin.web_service_access_only = false;&#13;
+	grAdmin.identity_type = strOriginalIdentityType;&#13;
+	if (!x_snc_devtools.GlideRecordUpdate(grAdmin))&#13;
+	{&#13;
+		test.SetResult(false);&#13;
+		return test.GetResult();&#13;
+	}&#13;
+	test.TestCase_InstanceScanCheck(strCheck,'sys_user',strAdminSysId,true);&#13;
+&#13;
 	return test.GetResult();&#13;
 	&#13;
 })(outputs, steps, stepResult, assertEqual);</value>
