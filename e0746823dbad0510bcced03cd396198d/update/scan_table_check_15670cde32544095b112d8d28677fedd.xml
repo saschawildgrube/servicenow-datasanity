@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="scan_table_check">
+    <scan_table_check action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>true</advanced>
+        <category>data_sanity</category>
+        <conditions/>
+        <description>Active, unlocked users with the admin role must have logged in within the last six months. This includes inherited roles and accounts with no recorded login.</description>
+        <documentation_url/>
+        <finding_type>scan_finding</finding_type>
+        <name>DataSanity - Admins without a login in the last six months</name>
+        <priority>1</priority>
+        <resolution_details>Review the account with its owner. Remove unnecessary admin access or deactivate unused accounts.</resolution_details>
+        <run_condition/>
+        <score_max>100</score_max>
+        <score_min>0</score_min>
+        <score_scale>1</score_scale>
+        <script><![CDATA[(function (engine) {
+
+	if (current.active == false)
+	{
+		return;
+	}
+	if (current.locked_out == true)
+	{
+		return;
+	}
+	var strLastLogin = current.getValue('last_login_time');
+	if (strLastLogin)
+	{
+		var gdtCutoff = new GlideDateTime();
+		gdtCutoff.addMonthsUTC(-6);
+		if (strLastLogin >= gdtCutoff.getValue())
+		{
+			return;
+		}
+	}
+
+	if (x_snc_devtools.IsUserHasRoleExactly('admin',current.getUniqueValue()) == true)
+	{
+		engine.finding.increment();
+	}
+})(engine);]]></script>
+        <short_description>Admins must log in at least once every six months</short_description>
+        <sys_class_name>scan_table_check</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-14 10:00:00</sys_created_on>
+        <sys_id>15670cde32544095b112d8d28677fedd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>DataSanity - Admins without a login in the last six months</sys_name>
+        <sys_package display_value="DataSanity WORK IN PROGRESS" source="x_snc_datasanity">e0746823dbad0510bcced03cd396198d</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="DataSanity WORK IN PROGRESS">e0746823dbad0510bcced03cd396198d</sys_scope>
+        <sys_update_name>scan_table_check_15670cde32544095b112d8d28677fedd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-14 10:00:00</sys_updated_on>
+        <table>sys_user</table>
+        <use_manifest>false</use_manifest>
+    </scan_table_check>
+    <sys_translated_text action="delete_multiple" query="documentkey=15670cde32544095b112d8d28677fedd"/>
+</record_update>
