@@ -96,7 +96,7 @@
 
 	<h3>1.9.0 - TODO</h3>
 	<ol>
-		<li>Added Check "DataSanity - Admins without a login in the last six months".</li>
+		<li>Added Check "DataSanity - Admins without a login in the last six months". For admins who have never logged in, the six months start at account creation. Valid technical users are exempt.</li>
 		<li>Refined description of Check "DataSanity - Scheduled Jobs not run by technical users" to consider empty run_as.</li>
 	</ol>
 

@@ -4,7 +4,7 @@
         <advanced>true</advanced>
         <category>data_sanity</category>
         <conditions/>
-        <description>Active, unlocked users with the admin role must have logged in within the last six months. This includes inherited roles and accounts with no recorded login.</description>
+        <description>Flags active, unlocked users with a direct or inherited admin role whose last login was more than six months ago. For users who have never logged in, the six months start at account creation. Valid technical users are exempt.</description>
         <documentation_url/>
         <finding_type>scan_finding</finding_type>
         <name>DataSanity - Admins without a login in the last six months</name>
@@ -24,15 +24,20 @@
 	{
 		return;
 	}
-	var strLastLogin = current.getValue('last_login_time');
-	if (strLastLogin)
+	var strReference = current.getValue('last_login_time');
+	if (!strReference)
 	{
-		var gdtCutoff = new GlideDateTime();
-		gdtCutoff.addMonthsUTC(-6);
-		if (strLastLogin >= gdtCutoff.getValue())
-		{
-			return;
-		}
+		strReference = current.getValue('sys_created_on');
+	}
+	var gdtCutoff = new GlideDateTime();
+	gdtCutoff.addMonthsUTC(-6);
+	if (strReference >= gdtCutoff.getValue())
+	{
+		return;
+	}
+	if (x_snc_devtools.IsTechnicalUser(current) == true)
+	{
+		return;
 	}
 
 	if (x_snc_devtools.IsUserHasRoleExactly('admin',current.getUniqueValue()) == true)
@@ -40,7 +45,7 @@
 		engine.finding.increment();
 	}
 })(engine);]]></script>
-        <short_description>Admins must log in at least once every six months</short_description>
+        <short_description>Check admin inactivity, excluding valid technical users</short_description>
         <sys_class_name>scan_table_check</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-14 10:00:00</sys_created_on>
